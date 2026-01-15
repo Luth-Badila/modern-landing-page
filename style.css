@@ -1,0 +1,295 @@
+:root {
+        --primary: #00f5ff;
+        --secondary: #7b61ff;
+        --bg: #05050a;
+        --glass: rgba(255, 255, 255, 0.08);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(circle at top, #0b0b2e, #05050a);
+        color: white;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* NAVIGATION */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1rem 2rem;
+        backdrop-filter: blur(10px);
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.3rem;
+        color: var(--primary);
+        letter-spacing: 2px;
+        text-decoration: none;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+        transition: 0.3s;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        left: 0;
+        bottom: -5px;
+        transition: 0.3s;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      /* HAMBURGER */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+        z-index: 110;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+      }
+
+      /* hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .hero h1 {
+        font-family: "Orbitron", sans-serif;
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+      }
+
+      #dynamic-text {
+        font-weight: 600;
+        color: var(--primary);
+        border-right: 2px solid var(--primary);
+        padding-right: 5px;
+      }
+
+      .btn {
+        padding: 0.9rem 2.2rem;
+        border-radius: 30px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+        transition: 0.3s;
+        margin-top: 2rem;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(123, 97, 255, 0.6);
+      }
+
+      section {
+        padding: 5rem 2rem;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: var(--glass);
+        padding: 2.5rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.8s ease-out;
+      }
+
+      .card.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .card h3 {
+        font-family: "Orbitron", sans-serif;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .faq-container {
+        max-width: 800px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .faq-item {
+        background: var(--glass);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+        transition: 0.3s;
+      }
+
+      .faq-question {
+        width: 100%;
+        padding: 1.5rem;
+        background: none;
+        border: none;
+        color: white;
+        font-family: "Orbitron", sans-serif;
+        font-size: 1rem;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+      }
+
+      .faq-question:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .faq-answer p {
+        padding: 0 1.5rem 1.5rem;
+        opacity: 0.8;
+        font-size: 0.95rem;
+      }
+
+      .faq-item.active {
+        border-color: var(--primary);
+        box-shadow: 0 0 15px rgba(0, 245, 255, 0.1);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 200px;
+      }
+
+      .faq-item.active .icon {
+        transform: rotate(45deg);
+        color: var(--primary);
+      }
+
+      .icon {
+        font-size: 1.5rem;
+        transition: 0.3s;
+        line-height: 1;
+      }
+
+      .contact-form {
+        max-width: 500px;
+        margin: 2rem auto;
+        display: grid;
+        gap: 1.2rem;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--glass);
+        color: white;
+        outline: none;
+      }
+
+      .contact-form input:focus {
+        border-color: var(--primary);
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem;
+        opacity: 0.5;
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+        nav ul {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          width: 70%;
+          height: 100vh;
+          background: rgba(5, 5, 10, 0.98);
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          transition: 0.4s;
+        }
+        nav ul.active {
+          right: 0;
+        }
+      }

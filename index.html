@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEOX | Futuristic Landing Page</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="logo">NEOX</a>
+      <nav>
+        <ul id="navLinks">
+          <li><a href="./home.html">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <h1>Future Starts Here</h1>
+        <p>Bangun pengalaman digital modern dengan <span id="dynamic-text"></span></p>
+        <button class="btn">Get Started</button>
+      </section>
+
+      <section id="features">
+        <div class="grid">
+          <article class="card">
+            <h3>Modern UI</h3>
+            <p>Desain clean, glassmorphism, dan neon gradient masa depan.</p>
+          </article>
+          <article class="card">
+            <h3>Smooth Animation</h3>
+            <p>Animasi fade-in & fade-out yang halus dan profesional.</p>
+          </article>
+          <article class="card">
+            <h3>Responsive</h3>
+            <p>Tampilan optimal di mobile, tablet, dan desktop.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 style="text-align: center; margin-bottom: 3rem; font-family: Orbitron">Frequently Asked Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <button class="faq-question">Apa itu NEOX? <span class="icon">+</span></button>
+            <div class="faq-answer">
+              <p>NEOX adalah platform pengembangan web modern yang fokus pada estetika futuristik dan performa tinggi untuk kebutuhan bisnis masa depan.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Berapa lama proses pembuatannya? <span class="icon">+</span></button>
+            <div class="faq-answer">
+              <p>Waktu pengerjaan bervariasi tergantung kompleksitas, namun rata-rata memakan waktu 1 hingga 3 minggu untuk landing page standar.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Apakah support mobile-friendly? <span class="icon">+</span></button>
+            <div class="faq-answer">
+              <p>Tentu saja. Semua proyek kami dirancang dengan prinsip Responsive Design agar tampil sempurna di smartphone, tablet, maupun desktop.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="text-align: center; font-family: Orbitron">Contact Us</h2>
+        <form id="contactForm" class="contact-form">
+          <input name="name" type="text" placeholder="Nama" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <textarea name="message" rows="5" placeholder="Pesan Anda" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>&copy; 2026 NEOX Futuristic Tech. All rights reserved.</footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
